@@ -1,0 +1,43 @@
+---
+id: "two-sum"
+title: "Two Sum"
+difficulty: "Easy"
+estimatedTime: 15
+constraints:
+  timeComplexity: "O(n)"
+  spaceComplexity: "O(n)"
+  inputRange: "2 ≤ nums.length ≤ 10⁴, -10⁹ ≤ nums[i] ≤ 10⁹, -10⁹ ≤ target ≤ 10⁹"
+testCases:
+  - input: [[2, 7, 11, 15], 9]
+    expected: [0, 1]
+  - input: [[3, 2, 4], 6]
+    expected: [1, 2]
+  - input: [[3, 3], 6]
+    expected: [0, 1]
+---
+
+# Two Sum
+
+정수 배열 `nums`와 정수 `target`이 주어졌을 때, 배열에서 두 숫자를 더해서 `target`이 되는 인덱스를 반환하세요.
+
+각 입력에는 정확히 하나의 해가 있다고 가정하며, 같은 요소를 두 번 사용할 수 없습니다.
+
+## 솔루션
+
+```javascript
+function solution(nums, target) {
+  const indexByValue = new Map()
+
+  for (let i = 0; i < nums.length; i++) {
+    const complement = target - nums[i]
+
+    if (indexByValue.has(complement)) {
+      return [indexByValue.get(complement), i]
+    }
+
+    indexByValue.set(nums[i], i)
+  }
+
+  return []
+}
+```

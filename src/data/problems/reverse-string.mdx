@@ -1,0 +1,38 @@
+---
+id: "reverse-string"
+title: "Reverse String"
+difficulty: "Easy"
+estimatedTime: 5
+constraints:
+  timeComplexity: "O(n)"
+  spaceComplexity: "O(1)"
+  inputRange: "1 ≤ s.length ≤ 10⁵"
+testCases:
+  - input: [["h", "e", "l", "l", "o"]]
+    expected: ["o", "l", "l", "e", "h"]
+  - input: [["H", "a", "n", "n", "a", "h"]]
+    expected: ["h", "a", "n", "n", "a", "H"]
+---
+
+# Reverse String
+
+문자열을 뒤집는 함수를 작성하세요. 입력 문자열은 문자 배열로 주어집니다.
+
+O(1) 추가 메모리로 인플레이스로 해결해야 합니다.
+
+## 솔루션
+
+```javascript
+function solution(s) {
+  let left = 0
+  let right = s.length - 1
+
+  while (left < right) {
+    ;[s[left], s[right]] = [s[right], s[left]]
+    left += 1
+    right -= 1
+  }
+
+  return s
+}
+```
